@@ -11,7 +11,7 @@ section{scroll-margin-top:62px;margin:32px 0 56px}h2{font-size:34px;font-weight:
 </style>
 <header><h1>Attri<span>Flow</span></h1><p>Unified Sound-Effect Editing with Fine-Grained Attribute Control</p><small>Anonymous Authors</small></header>
 <nav></nav><main></main>
-<script src="data.js"></script><script>
+<script src="data.js?v=2"></script><script>
 const names=['Input Audio','AttriFlow','Audio-Omni','SAO-Instruct','MMEdit','SmartDJ','AudioEditor','Reference']
 const main=document.querySelector('main')
 for(const task of new Set(rows.map(r=>r[0]))){
@@ -20,17 +20,17 @@ for(const task of new Set(rows.map(r=>r[0]))){
  section.id=task
  section.innerHTML='<h2>'+task+'</h2>'
  main.append(section)
- const cases=rows.map(([t,g,p],i)=>({t,g,p,i})).filter(r=>r.t===task)
+ const cases=rows.map(([t,g,p,i,number])=>({t,g,p,i,number})).filter(r=>r.t===task)
  for(const group of new Set(cases.map(r=>r.g))){
  const div=document.createElement('div')
  div.className='scroll'
  if(group)section.insertAdjacentHTML('beforeend','<h3>'+group+'</h3>')
  section.append(div)
  div.innerHTML='<table><thead><tr><th>Instruction</th>'+names.map((n,j)=>'<th class="'+(j===1?'ours':'')+'">'+n+'</th>').join('')+'</tr></thead><tbody></tbody></table>'
- cases.filter(r=>r.g===group).forEach(({p,i},k)=>{
+ cases.filter(r=>r.g===group).forEach(({p,i,number},k)=>{
  const tr=div.querySelector('tbody').insertRow()
  const cell=tr.insertCell()
- cell.innerHTML='<small>Example '+String(k+1).padStart(2,'0')+'</small>'
+ cell.innerHTML='<small>Example '+String(number ?? (k+1)).padStart(2,'0')+'</small>'
  cell.append('“'+p+'”')
  names.forEach((n,j)=>{
  const td=tr.insertCell(), base='media/'+i+'-'+j
