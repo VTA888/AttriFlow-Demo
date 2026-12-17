@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AttriFlow · Audio Examples</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:95%;max-width:1840px;font:16px/1.45 system-ui,sans-serif;color:#202127}
+header{text-align:center;padding:38px 0 20px}h1{font-size:clamp(40px,5vw,60px);letter-spacing:-.055em;line-height:1.12;margin:0}span,a,.ours{color:#7139a0}header p{font-size:clamp(18px,2vw,26px);margin:10px auto;letter-spacing:-.025em}
+nav{display:flex;justify-content:center;gap:5vw;background:white;position:sticky;top:0;z-index:2;border-bottom:1px solid #ddd;padding:14px 0}a{text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+section{scroll-margin-top:62px;margin:32px 0 56px}h2{font-size:34px;font-weight:500;letter-spacing:-1px;margin:0 0 14px}h3{margin:22px 0 6px;font-size:20px}
+.scroll{overflow:auto}table{width:100%;table-layout:fixed;border-collapse:collapse;min-width:1430px}td,th{text-align:left;padding:9px 4px;border-bottom:1px solid #dedee5;vertical-align:top}th:first-child,td:first-child{width:14%;padding-right:14px}td:first-child{font-size:15px;font-style:italic}img{display:block;width:100%;aspect-ratio:1.65;border-radius:5px}audio{width:100%;height:38px;margin-top:6px;display:block}small{display:block;color:#696775;font-weight:400;font-size:14px;margin-bottom:5px}
+@media(max-width:800px){table{min-width:0}thead{display:none}tbody,tr{display:grid}tr{grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #ddd;padding-bottom:15px}td:first-child{grid-column:1/-1;width:auto}td{border:0}td[data-name]:before{content:attr(data-name);display:block;font-weight:600;margin-bottom:4px;font-size:14px}nav{font-size:14px}}
+</style>
+<header><h1>Attri<span>Flow</span></h1><p>Unified Sound-Effect Editing with Fine-Grained Attribute Control</p><small>Anonymous Authors</small></header>
+<nav></nav><main></main>
+<script src="data.js"></script><script>
+const names=['Input Audio','AttriFlow','Audio-Omni','SAO-Instruct','MMEdit','SmartDJ','AudioEditor','Reference']
+const main=document.querySelector('main')
+for(const task of new Set(rows.map(r=>r[0]))){
+ document.querySelector('nav').innerHTML+='<a href="#'+task+'">'+task+'</a>'
+ const section=document.createElement('section')
+ section.id=task
+ section.innerHTML='<h2>'+task+'</h2>'
+ main.append(section)
+ const cases=rows.map(([t,g,p],i)=>({t,g,p,i})).filter(r=>r.t===task)
+ for(const group of new Set(cases.map(r=>r.g))){
+ const div=document.createElement('div')
+ div.className='scroll'
+ if(group)section.insertAdjacentHTML('beforeend','<h3>'+group+'</h3>')
+ section.append(div)
+ div.innerHTML='<table><thead><tr><th>Instruction</th>'+names.map((n,j)=>'<th class="'+(j===1?'ours':'')+'">'+n+'</th>').join('')+'</tr></thead><tbody></tbody></table>'
+ cases.filter(r=>r.g===group).forEach(({p,i},k)=>{
+ const tr=div.querySelector('tbody').insertRow()
+ const cell=tr.insertCell()
+ cell.innerHTML='<small>Example '+String(k+1).padStart(2,'0')+'</small>'
+ cell.append('“'+p+'”')
+ names.forEach((n,j)=>{
+ const td=tr.insertCell(), base='media/'+i+'-'+j
+ td.dataset.name=n
+ if(j===1)td.className='ours'
+ td.innerHTML='<img loading="lazy" alt="'+n+' spectrogram" src="'+base+'.webp"><audio controls preload="none" aria-label="'+n+'" src="'+base+'.wav"></audio>'
+ })
+ })
+ }
+}
+let active
+document.addEventListener('play',e=>{if(active&&active!==e.target)active.pause();active=e.target},true)
+</script></html>
