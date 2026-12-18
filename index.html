@@ -4,47 +4,125 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;width:95%;max-width:1840px;font:16px/1.45 system-ui,sans-serif;color:#202127}
 header{text-align:center;padding:38px 0 20px}h1{font-size:clamp(40px,5vw,60px);letter-spacing:-.055em;line-height:1.12;margin:0}span,a,.ours{color:#7139a0}header p{font-size:clamp(18px,2vw,26px);margin:10px auto;letter-spacing:-.025em}
-nav{display:flex;justify-content:center;gap:5vw;background:white;position:sticky;top:0;z-index:2;border-bottom:1px solid #ddd;padding:14px 0}a{text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
-section{scroll-margin-top:62px;margin:32px 0 56px}h2{font-size:34px;font-weight:500;letter-spacing:-1px;margin:0 0 14px}h3{margin:22px 0 6px;font-size:20px}
+nav{display:flex;justify-content:center;gap:clamp(12px,5vw,74px);background:white;position:sticky;top:0;z-index:3;border-bottom:1px solid #ddd}
+nav a{display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;padding:14px 3px 11px;color:#64626b;border-bottom:3px solid transparent}
+nav a[aria-current]{color:#7139a0;border-color:currentColor}
+nav a:hover{text-decoration:none;color:#7139a0}
+nav b{font-size:13px;background:#f1eef6;border-radius:14px;padding:2px 8px}
+article{scroll-margin-top:60px}
+.set-head{background:white;position:sticky;top:53px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #e2e0e5}
+.set-head h2{font-size:clamp(22px,2.1vw,32px);margin:0;font-weight:600;letter-spacing:-.03em}
+.links{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px}
+section,h4{scroll-margin-top:145px}
+section{margin:22px 0 50px}
+h3{font-size:26px;font-weight:500;letter-spacing:-.5px;margin:0 0 14px}
+h4{margin:22px 0 6px;font-size:20px}
+details{font-size:14px;color:#56545e;margin:0 0 50px}summary{cursor:pointer;color:#7139a0;font-weight:600}
+@media(max-width:900px){
+ nav{height:66px}nav a{line-height:1.25;flex:1;max-width:260px;padding:5px 0}nav b{display:none}
+ .set-head{top:65px;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 0}
+ .links{gap:4px 14px;font-size:14px}
+ article{scroll-margin-top:66px}section,h4{scroll-margin-top:185px}
+}
+@media(max-width:800px){.set-head{position:static}section,h4{scroll-margin-top:78px}}
+@media(max-width:480px){
+ nav a{text-wrap:balance}
+ .links{gap:5px 11px;font-size:13px}
+}
+a{text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+
 .scroll{overflow:auto}table{width:100%;table-layout:fixed;border-collapse:collapse;min-width:1430px}td,th{text-align:left;padding:9px 4px;border-bottom:1px solid #dedee5;vertical-align:top}th:first-child,td:first-child{width:14%;padding-right:14px}td:first-child{font-size:15px;font-style:italic}img{display:block;width:100%;aspect-ratio:1.65;border-radius:5px}audio{width:100%;height:38px;margin-top:6px;display:block}small{display:block;color:#696775;font-weight:400;font-size:14px;margin-bottom:5px}
 @media(max-width:800px){table{min-width:0}thead{display:none}tbody,tr{display:grid}tr{grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #ddd;padding-bottom:15px}td:first-child{grid-column:1/-1;width:auto}td{border:0}td[data-name]:before{content:attr(data-name);display:block;font-weight:600;margin-bottom:4px;font-size:14px}nav{font-size:14px}}
-#Replace h3 span{font-size:14px;font-weight:600;margin-right:10px;border-right:1px solid #ccc;padding-right:10px;vertical-align:2px}
+#Replace h4 span{font-size:14px;font-weight:600;margin-right:10px;border-right:1px solid #ccc;padding-right:10px;vertical-align:2px}
 </style>
 <header><h1>Attri<span>Flow</span></h1><p>Unified Sound-Effect Editing with Fine-Grained Attribute Control</p><small>Anonymous Authors</small></header>
-<nav></nav><main></main>
-<script src="data.js?v=4"></script><script>
-const names=['Input Audio','AttriFlow','Audio-Omni','SAO-Instruct','MMEdit','SmartDJ','AudioEditor','Reference']
-const main=document.querySelector('main')
-for(const task of new Set(rows.map(r=>r[0]))){
- document.querySelector('nav').innerHTML+='<a href="#'+task+'">'+task+'</a>'
- const section=document.createElement('section')
- section.id=task
- section.innerHTML='<h2>'+task+'</h2>'
- main.append(section)
- const cases=rows.map(([t,g,p,i,number])=>({t,g,p,i,number})).filter(r=>r.t===task)
- for(const group of new Set(cases.map(r=>r.g))){
- const div=document.createElement('div')
- div.className='scroll'
- if(group){
-  const label=task==='Replace'?'<span>Target domain</span> ':''
-  section.insertAdjacentHTML('beforeend','<h3>'+label+group+'</h3>')
- }
- section.append(div)
- div.innerHTML='<table><thead><tr><th>Instruction</th>'+names.map((n,j)=>'<th class="'+(j===1?'ours':'')+'">'+n+'</th>').join('')+'</tr></thead><tbody></tbody></table>'
- cases.filter(r=>r.g===group).forEach(({p,i,number},k)=>{
- const tr=div.querySelector('tbody').insertRow()
- const cell=tr.insertCell()
- cell.innerHTML='<small>Example '+String(number ?? (k+1)).padStart(2,'0')+'</small>'
- cell.append('“'+p+'”')
- names.forEach((n,j)=>{
- const td=tr.insertCell(), base='media/'+i+'-'+j
- td.dataset.name=n
- if(j===1)td.className='ours'
- td.innerHTML='<img loading="lazy" alt="'+n+' spectrogram" src="'+base+'.webp"><audio controls preload="none" aria-label="'+n+'" src="'+base+'.wav"></audio>'
- })
- })
+<nav aria-label="Test sets">
+ <a href="#ID" aria-current="location">In-Distribution (ID) <b></b></a>
+ <a href="#OOD">Out-of-Distribution (OOD) <b></b></a>
+</nav>
+<main>
+ <article id="ID">
+  <div class="set-head"><h2>In-Distribution Test Set</h2><div class="links"></div></div>
+ </article>
+ <article id="OOD">
+  <div class="set-head"><h2>Out-of-Distribution Test Set</h2><div class="links"></div></div>
+ </article>
+</main>
+<details>
+ <summary>OOD recording credits</summary>
+ <p>Inputs are excerpts from Karol J. Piczak’s <a href="https://github.com/karolpiczak/ESC-50">ESC-50</a> dataset (<a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a>). Each method edits the same input according to the displayed instruction. See the <a href="https://github.com/karolpiczak/ESC-50/blob/master/LICENSE">individual clip credits and licenses</a>.</p>
+ <ul>
+  <li>Footsteps · <a href="https://freesound.org/people/sinatra314/sounds/209478/">footsteps_up_stairs_1</a> and <a href="https://freesound.org/people/sinatra314/sounds/209474/">footsteps_down_stairs_3</a> by sinatra314 (CC BY)</li>
+  <li>Impacts · <a href="https://freesound.org/people/ngruber/sounds/204777/">Breaking Glass</a> by ngruber (CC0) and <a href="https://freesound.org/people/mikaelfernstrom/sounds/68734/">TwoCokeCans</a> by mikaelfernstrom (CC BY)</li>
+  <li>Dog barking · <a href="https://freesound.org/people/polipa/sounds/117271/">angry_dogs</a> by polipa (CC0) and <a href="https://freesound.org/people/MisterTood/sounds/9032/">Dog bark2</a> by MisterTood (CC0)</li>
+  <li>Brightness · <a href="https://freesound.org/people/snowflakes/sounds/72195/">alarmclock</a> by snowflakes (CC0) and <a href="https://freesound.org/people/Joao_Santos/sounds/197988/">church bells 12pm</a> by Joao_Santos (CC BY-NC)</li>
+  <li>Depth · <a href="https://freesound.org/people/RutgerMuller/sounds/155858/">Footsteps in Factory Hall on Wood and Concrete</a> by RutgerMuller (CC0) and <a href="https://freesound.org/people/3bagbrew/sounds/59566/">church_bells2</a> by 3bagbrew (CC BY)</li>
+ </ul>
+</details>
+<script src="data.js?v=4"></script>
+<script src="ood.js"></script>
+<script>
+const methods=['Input Audio','AttriFlow','Audio-Omni','SAO-Instruct','MMEdit','SmartDJ','AudioEditor']
+function addLink(parent,id,text){
+ const a=document.createElement('a')
+ a.href='#'+id
+ a.textContent=text
+ parent.append(a)
+}
+function renderSet(id,data,names){
+ const article=document.getElementById(id)
+ const links=article.querySelector('.links')
+ document.querySelector('nav a[href="#'+id+'"] b').textContent=data.length
+ const records=data.map(([task,group,prompt,key,number])=>({task,group,prompt,key,number}))
+ for(const task of new Set(records.map(r=>r.task))){
+  const section=document.createElement('section')
+  section.id=id==='ID'?task:id+'-'+task
+  section.innerHTML='<h3>'+task+'</h3>'
+  article.append(section)
+  if(id==='ID')addLink(links,section.id,task)
+  const cases=records.filter(r=>r.task===task)
+  for(const group of new Set(cases.map(r=>r.group))){
+   if(group){
+    const heading=document.createElement('h4')
+    heading.id=section.id+'-'+group.replaceAll(' ','-')
+    if(task==='Replace')heading.innerHTML='<span>Target domain</span> '
+    heading.append(group)
+    section.append(heading)
+    if(id==='OOD')addLink(links,heading.id,group)
+   }
+   const div=document.createElement('div')
+   div.className='scroll'
+   section.append(div)
+   div.innerHTML='<table><thead><tr><th>Instruction</th>'+names.map((n,j)=>'<th class="'+(j===1?'ours':'')+'">'+n+'</th>').join('')+'</tr></thead><tbody></tbody></table>'
+   const table=div.querySelector('table')
+   table.setAttribute('aria-label',[id,task,group].join(' '))
+   cases.filter(r=>r.group===group).forEach(({prompt,key,number},k)=>{
+    const tr=table.tBodies[0].insertRow()
+    const cell=tr.insertCell()
+    cell.innerHTML='<small>Example '+String(number ?? (k+1)).padStart(2,'0')+'</small>'
+    cell.append('“'+prompt+'”')
+    names.forEach((n,j)=>{
+     const td=tr.insertCell(), base='media/'+key+'-'+j
+     td.dataset.name=n
+     if(j===1)td.className='ours'
+     td.innerHTML='<img loading="lazy" alt="'+n+' spectrogram" src="'+base+'.webp"><audio controls preload="none" aria-label="'+n+'" src="'+base+'.wav"></audio>'
+    })
+   })
+  }
  }
 }
+renderSet('ID',rows,[...methods,'Reference'])
+renderSet('OOD',oodRows,methods)
+const tabs=document.querySelectorAll('nav a')
+const ood=document.getElementById('OOD')
+function updateSet(){
+ const current=ood.getBoundingClientRect().top<=85?1:0
+ if(tabs[current].hasAttribute('aria-current'))return
+ tabs[1-current].removeAttribute('aria-current')
+ tabs[current].setAttribute('aria-current','location')
+}
+window.addEventListener('scroll',updateSet,{passive:true})
+window.addEventListener('pageshow',updateSet)
 let active
 document.addEventListener('play',e=>{if(active&&active!==e.target)active.pause();active=e.target},true)
 </script></html>
